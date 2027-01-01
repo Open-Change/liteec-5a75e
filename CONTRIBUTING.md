@@ -14,7 +14,7 @@
 ## Geliştirme ortamı
 
 ```bash
-git clone https://github.com/<kullanici>/liteec-5a75e.git
+git clone https://github.com/Open-Change/liteec-5a75e.git
 cd liteec-5a75e
 ./script/install.sh --check      # ortam kontrolü
 ```

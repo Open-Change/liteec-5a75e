@@ -26,6 +26,8 @@ LinuxCNC için **EtherCAT slave** firmware'i ve sürücüsü. Kart üzerinde
 
 Kısa, akılda kalıcı ve aranabilir: `liteec` + kart modeli.
 
+**Depo:** https://github.com/Open-Change/liteec-5a75e
+
 ---
 
 ## Özet
@@ -92,8 +94,8 @@ Kısa, akılda kalıcı ve aranabilir: `liteec` + kart modeli.
 ### 1. Tek komut
 
 ```bash
-git clone <bu-depo> ethercatSlave
-cd ethercatSlave
+git clone https://github.com/Open-Change/liteec-5a75e.git
+cd liteec-5a75e
 ./script/install.sh
 ```
 
