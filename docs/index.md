@@ -14,6 +14,7 @@ sürücüsü. Yapılandırma JSON dosyası ile yapılır.
 | 5 | **Derleme** | [derleme.md](derleme.md) | Derleme, flash, doğrulama |
 | 6 | **Örnekler** | [ornekler.md](ornekler.md) | Hazır yapılandırmalar, HAL bağlantıları |
 | 7 | **Teşekkür** | [tesekkur.md](tesekkur.md) | Kaynak projeler (B1–B8) |
+| 8 | **GitHub'a yükleme** | [github-kurulum.md](github-kurulum.md) | Depo oluşturma + SSH anahtarı + push |
 
 ## Modüller
 
@@ -38,6 +39,7 @@ sürücüsü. Yapılandırma JSON dosyası ile yapılır.
 │   ├── derleme.md         Derleme + flash
 │   ├── ornekler.md        Örnekler
 │   ├── tesekkur.md        Teşekkür (B1–B8)
+│   ├── github-kurulum.md  GitHub'a yükleme (adım adım)
 │   └── moduller/          watchdog · gpio · pwm · stepgen · encoder · uart
 ├── src/                   Kaynak kod
 │   ├── liteec.comp        HAL bileşeni (LinuxCNC sürücüsü)

@@ -210,22 +210,21 @@ Tam liste: **[docs/tesekkur.md](docs/tesekkur.md)**
 
 ## GitHub'a gönderme
 
-Depo hazır (`git init` + 2 commit). GitHub'a göndermek için:
+Depo hazır (`git init` + 3 commit, 79 dosya, remote ayarlı). GitHub tarafında
+**2 adım** kaldı — ayrıntılı anlatım: **[docs/github-kurulum.md](docs/github-kurulum.md)**
 
 ```bash
-# 1) GitHub'da bos depo olustur (bir kez):
+# 1) GitHub'da bos depo olustur (tarayici):
 #    https://github.com/new  ->  Owner: Open-Change  Name: liteec-5a75e
-#    "Add a README" ISARETLEMEYIN
+#    README / .gitignore / license SECMEYIN
 
-# 2) Kimlik dogrulama (birini secin):
-#    a) SSH:   ssh-keygen -t ed25519 -C "eposta" -f ~/.ssh/id_ed25519
-#              cat ~/.ssh/id_ed25519.pub  ->  https://github.com/settings/keys
-#    b) Token: https://github.com/settings/tokens  (classic, 'repo' yetkisi)
+# 2) SSH anahtarini ekle (tarayici):
+#    https://github.com/settings/keys  ->  New SSH key
+cat ~/.ssh/id_ed25519.pub
 
-# 3) Gonder
-./script/push_github.sh                 # HTTPS
-./script/push_github.sh --ssh           # SSH
-./script/push_github.sh --token ghp_xx  # HTTPS + token
+# 3) Yukle
+cd /home/tevfik/Masaüstü/etherCatDosyalari
+git push -u origin main
 ```
 
 Hedef: https://github.com/Open-Change/liteec-5a75e
