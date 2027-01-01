@@ -35,11 +35,12 @@ print("watchdog-timeout-ms = %d ms" % TIMEOUT_MS)
 print("once connected = %s" % hal.get_value("liteec.connected"))
 
 # PREOP komutunu arka planda baslat
-p = subprocess.Popen(["sudo", "-S", "ethercat", "states", "PREOP"],
+# NOT: sudo parolasi bu dosyada GOMULU DEGIL (public repoda parola tutulmaz).
+#   - NOPASSWD sudoers kurali varsa `sudo -n` parola sormadan calisir (ONERILEN)
+#   - yoksa terminalde parola sorulur
+p = subprocess.Popen(["sudo", "-n", "ethercat", "states", "PREOP"],
                      stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                      stderr=subprocess.PIPE, text=True)
-p.stdin.write("REDACTED\n")
-p.stdin.flush()
 
 t0 = time.perf_counter()
 t_false = None

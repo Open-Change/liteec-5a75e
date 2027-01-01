@@ -104,14 +104,14 @@ rm -f /tmp/linuxcnc.lock
 halcmd -s stop; halcmd -s unload all; realtime stop
 
 # 3) Master durdur + DOĞRULA
-echo REDACTED | sudo -S /usr/sbin/ethercatctl stop
+sudo /usr/sbin/ethercatctl stop
 lsmod | grep -c '^ec_'          # 0 olmalı
 
 # 4) Flash
 openFPGALoader -c dirtyJtag --freq 500000 build/<bitstream>.bit
 
 # 5) Master başlat + slave'i doğrula
-echo REDACTED | sudo -S /usr/sbin/ethercatctl start; sleep 12
+sudo /usr/sbin/ethercatctl start; sleep 12
 ethercat slaves                 # "0 0:0 PREOP + 0xdeadbabe:0x00000001"
 
 # 6) LinuxCNC

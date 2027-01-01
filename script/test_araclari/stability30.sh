@@ -8,7 +8,7 @@ g() { $H show pin "$1" 2>/dev/null | awk '{print $4}'; }
 echo "=== STABILITY 30 dk BASLANGIC $(date '+%Y-%m-%d %H:%M:%S') ===" > $OUT
 echo "op-state=$(g liteec.op-state) wkc=$(g liteec.wkc) connected=$(g liteec.connected) error=$(g liteec.error)" >> $OUT
 echo "--- master T0 ---" >> $OUT
-echo REDACTED | sudo -S ethercat master 2>/dev/null | grep -E 'Phase|Active|Slaves|Tx frames|Rx frames|Lost frames|Tx errors|Loss rate|Frame loss' >> $OUT
+sudo -n ethercat master 2>/dev/null | grep -E 'Phase|Active|Slaves|Tx frames|Rx frames|Lost frames|Tx errors|Loss rate|Frame loss' >> $OUT
 
 prev=$(g liteec.cycle-count)
 t0=$(date +%s.%N)
@@ -28,6 +28,6 @@ for i in $(seq 1 1800); do
 done
 
 echo "--- master T1 ---" >> $OUT
-echo REDACTED | sudo -S ethercat master 2>/dev/null | grep -E 'Phase|Active|Slaves|Tx frames|Rx frames|Lost frames|Tx errors|Loss rate|Frame loss' >> $OUT
+sudo -n ethercat master 2>/dev/null | grep -E 'Phase|Active|Slaves|Tx frames|Rx frames|Lost frames|Tx errors|Loss rate|Frame loss' >> $OUT
 echo "=== BITTI $(date '+%Y-%m-%d %H:%M:%S') ===" >> $OUT
 echo "op-state=$(g liteec.op-state) wkc=$(g liteec.wkc) error=$(g liteec.error)" >> $OUT

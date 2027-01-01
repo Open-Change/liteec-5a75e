@@ -18,8 +18,26 @@
 # Kullanim: ./scripts/restart_linuxcnc.sh
 set -u
 PROJ=/home/tevfik/Masaüstü/ethercatSlave
-SUDO_PW=REDACTED
 LC_LOG=/tmp/linuxcnc_run.log
+
+# ---------------------------------------------------------------------------
+# SUDO — parola bu dosyada GOMULU DEGIL (public repoda parola tutulmaz).
+# Uc yol (sirayla denenir):
+#   1) SUDO_PW ortam degiskeni:   SUDO_PW=xxx ./script/restart_linuxcnc.sh
+#   2) NOPASSWD sudoers kurali (ONERILEN — parola hic gerekmez):
+#        echo "$USER ALL=(ALL) NOPASSWD: /usr/sbin/ethercatctl, /usr/bin/ethercat" \
+#          | sudo tee /etc/sudoers.d/ethercat
+#        sudo chmod 0440 /etc/sudoers.d/ethercat
+#   3) terminalde interaktif: sudo parolayi sorar
+# ---------------------------------------------------------------------------
+SUDO_PW="${SUDO_PW:-}"
+sudo_run() {
+  if [ -n "$SUDO_PW" ]; then
+    echo "$SUDO_PW" | sudo -S "$@" 2>/dev/null
+  else
+    sudo -n "$@" 2>/dev/null || sudo "$@" 2>/dev/null
+  fi
+}
 
 echo "== 1) eski surecler temizleniyor =="
 # NOT (K15, 2027-01-01): /usr/bin/linuxcnc baslaticisi /tmp/linuxcnc.lock
@@ -107,9 +125,9 @@ if hal_kalinti; then
 fi
 
 echo "== 2) EtherCAT master restart + 12 s bekleme =="
-echo "$SUDO_PW" | sudo -S /usr/sbin/ethercatctl stop >/dev/null 2>&1
+sudo_run /usr/sbin/ethercatctl stop >/dev/null 2>&1
 sleep 2
-echo "$SUDO_PW" | sudo -S /usr/sbin/ethercatctl start >/dev/null 2>&1
+sudo_run /usr/sbin/ethercatctl start >/dev/null 2>&1
 sleep 12
 ethercat slaves 2>&1 | head -3
 
@@ -185,7 +203,7 @@ for try in 1 2 3; do
       if [ "$ec_ok" != "TRUE" ] || [ "$ec_err" != "FALSE" ]; then
         echo "  UYARI: EtherCAT saglikli degil (connected=$ec_ok error=$ec_err)"
         echo "         estop zinciri ecat-ok'a bagli -> machine ON olmayabilir."
-        echo "         Cozum: echo \$SUDO_PW | sudo -S ethercat states OP"
+        echo "         Cozum: sudo ethercat states OP"
         echo "                ./scripts/restart_linuxcnc.sh"
       else
         echo "  EtherCAT OP (connected=TRUE error=FALSE)"

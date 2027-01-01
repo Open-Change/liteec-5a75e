@@ -54,10 +54,22 @@ Kurulum sonrası ortam kontrolü:
 ## 4. EtherCAT master
 
 ```bash
-echo REDACTED | sudo -S /usr/sbin/ethercatctl start
+sudo /usr/sbin/ethercatctl start
 sleep 12
 ethercat slaves
 ```
+
+> **Parola gerekmesin (önerilen):** script'ler `sudo -n` kullanır. Bir kez
+> NOPASSWD kuralı ekleyin:
+>
+> ```bash
+> echo "$USER ALL=(ALL) NOPASSWD: /usr/sbin/ethercatctl, /usr/bin/ethercat" \
+>   | sudo tee /etc/sudoers.d/ethercat
+> sudo chmod 0440 /etc/sudoers.d/ethercat
+> ```
+>
+> **Not:** Hiçbir script'te sudo parolası **gömülü değildir**. Gerekirse
+> `SUDO_PW=... ./script/restart_linuxcnc.sh` ile ortam değişkeni verilebilir.
 
 Beklenen çıktı:
 

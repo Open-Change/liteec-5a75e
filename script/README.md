@@ -86,6 +86,23 @@ python3 script/test_araclari/uart_A_test.py
 > https://github.com/new → Owner `Open-Change`, Name `liteec-5a75e`
 > ("Add a README" **işaretlenmez**).
 
+## sudo / parola
+
+Hiçbir script'te sudo parolası **gömülü değildir**. `sudo -n` kullanılır
+(parola sormaz). Bir kez NOPASSWD kuralı ekleyin:
+
+```bash
+echo "$USER ALL=(ALL) NOPASSWD: /usr/sbin/ethercatctl, /usr/bin/ethercat" \
+  | sudo tee /etc/sudoers.d/ethercat
+sudo chmod 0440 /etc/sudoers.d/ethercat
+```
+
+Gerekirse ortam değişkeni ile parola verilebilir:
+
+```bash
+SUDO_PW=xxx ./script/restart_linuxcnc.sh
+```
+
 ## Tipik akış
 
 ```bash
