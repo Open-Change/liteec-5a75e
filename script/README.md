@@ -69,6 +69,23 @@ python3 script/test_araclari/uart_A_test.py
 ./script/test_araclari/stability10.sh
 ```
 
+## GitHub
+
+| Script | Görev |
+|---|---|
+| `push_github.sh` | Depoyu GitHub'a gönder (ilk push + sonraki push'lar) |
+| `check_links.py` | Markdown iç bağlantılarını doğrula (CI'da da çalışır) |
+
+```bash
+./script/push_github.sh                 # HTTPS push
+./script/push_github.sh --ssh           # SSH remote
+./script/push_github.sh --token ghp_xx  # HTTPS + Personal Access Token
+```
+
+> İlk push'tan önce GitHub'da **boş depo** oluşturulmalı:
+> https://github.com/new → Owner `Open-Change`, Name `liteec-5a75e`
+> ("Add a README" **işaretlenmez**).
+
 ## Tipik akış
 
 ```bash

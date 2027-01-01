@@ -55,11 +55,12 @@ jobs:
 
       - name: Required files
         run: |
-          for f in README.md LICENSE CHANGELOG.md .gitignore \
+          for f in README.md LICENSE CHANGELOG.md CONTRIBUTING.md .gitignore \
                    docs/index.md docs/tesekkur.md \
                    config/pin.json firmware/README.md \
                    script/install.sh script/build_pin_json.sh \
-                   script/flash_bitstream.sh script/restart_linuxcnc.sh; do
+                   script/flash_bitstream.sh script/restart_linuxcnc.sh \
+                   script/check_links.py script/push_github.sh; do
             if [ ! -f "$f" ]; then
               echo "EKSIK: $f"
               exit 1
