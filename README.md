@@ -208,27 +208,6 @@ Tam liste: **[docs/tesekkur.md](docs/tesekkur.md)**
 | B7 | **LiteX-CNC** | https://github.com/Peter-van-Tol/LiteX-CNC | Modüller, HAL pin adları, proje yapısı |
 | B8 | litexcnc_pktuart | https://github.com/antoxa-kylibin/litexcnc_pktuart | Paket tabanlı UART |
 
-## GitHub'a gönderme
-
-Depo hazır (`git init` + 3 commit, 79 dosya, remote ayarlı). GitHub tarafında
-**2 adım** kaldı — ayrıntılı anlatım: **[docs/github-kurulum.md](docs/github-kurulum.md)**
-
-```bash
-# 1) GitHub'da bos depo olustur (tarayici):
-#    https://github.com/new  ->  Owner: Open-Change  Name: liteec-5a75e
-#    README / .gitignore / license SECMEYIN
-
-# 2) SSH anahtarini ekle (tarayici):
-#    https://github.com/settings/keys  ->  New SSH key
-cat ~/.ssh/id_ed25519.pub
-
-# 3) Yukle
-cd /home/tevfik/Masaüstü/etherCatDosyalari
-git push -u origin main
-```
-
-Hedef: https://github.com/Open-Change/liteec-5a75e
-
 ## Katkı
 
 Katkılar memnuniyetle karşılanır! Ayrıntı: [CONTRIBUTING.md](CONTRIBUTING.md)
