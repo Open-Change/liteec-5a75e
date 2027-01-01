@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "dosya": "examples/pin_simple.json",
+    "amac": "En sade pin.json ornegi - sadece 1 eksen + 4 GPIO. Kendi kartiniz icin baslangic noktasi.",
+    "kart": "Colorlight 5A-75E",
+    "revision": "6.0",
+    "fpga": "LFE5U-25F-6BG256C",
+    "pin_yazim": "KONNEKTOR PINI (j1:0, j8:6) - TERCİH EDİLEN.",
+    "kural_tx_rx": "TX/cikis pinleri J1..J8 (OUTPUT), RX/giris pinleri J9..J16 (INPUT).",
+    "dogrulama": "python3 script/pin_json_check.py examples/pin_simple.json"
+  },
+  "pwm": [
+    { "index": 0, "name": "spindle", "pwm": "j1:0", "dir": "j1:1", "note": "j1:0 / j1:1" }
+  ],
+  "stepgen": [
+    { "index": 0, "axis": "X", "step": "j6:1", "dir": "j6:2", "note": "j6:1 / j6:2" }
+  ],
+  "encoder": [
+    { "index": 0, "name": "enc-motor-00", "a": "j9:0", "b": "j9:1", "z": "j9:2", "note": "j9:0 / j9:1 / j9:2" }
+  ],
+  "uart": {
+    "serial_term": {
+      "tx": "j8:0","rx": "j16:0","baud": 9600,"note": "j8:0 (OUTPUT) / j16:0 (INPUT) - duz UART 8N1, echo + '?'->'O'" },
+    "uartbone": {
+      "tx": "j8:0","rx": "j16:0","baud": 921600,"note": "AYNI pinler -> SERIAL_TERM ile ayni anda ACILAMAZ (ValueError)"}
+  },
+  "gpio": [
+    { "index": 4, "name": "spindle-cw",  "pin": "j1:2", "dir": "out", "note": "spindle CW (M3)" },
+    { "index": 5, "name": "spindle-ccw", "pin": "j1:4", "dir": "out", "note": "spindle CCW (M4)" },
+    { "index": 6, "name": "coolant",     "pin": "j1:5", "dir": "out", "note": "sogutma (M8/M9)" },
+    { "index": 7, "name": "probe",       "pin": "j13:0", "dir": "in", "note": "probe girisi" }
+  ]
+}

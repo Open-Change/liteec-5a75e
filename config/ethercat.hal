@@ -1,0 +1,460 @@
+# ============================================================================
+# ethercat.hal - liteethercat / LinuxCNC HAL yapılandırması
+# ============================================================================
+# fpgaCNC/fpgaLPKF.hal + fpgaLPKFaxis.hal + fpgaLPKFinputOutput.hal
+# dosyalarından uyarlanmıştır.
+#
+# Donanımsız test için:
+#   loadrt liteec            yerine
+#   loadusr -Wn liteec /yol/liteec_sim
+# kullanın (tests/liteec_sim_test.tcl örneğine bakın).
+#
+# Lisans: GPL-3.0
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. KINEMATIK ve MOTOR KONTROL MODULU
+# ----------------------------------------------------------------------------
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
+
+# ----------------------------------------------------------------------------
+# 2. LITEETHERCAT HAL BILESENI
+# ----------------------------------------------------------------------------
+# Gerçek donanım: IgH EtherCAT master + liteethercat slave
+loadrt liteec
+
+# Servo thread sırası: oku -> motion -> PID -> yaz
+addf liteec.read  servo-thread
+addf motion-command-handler servo-thread
+addf motion-controller servo-thread
+
+# Watchdog: 15 ms (fpgaCNC ile aynı)
+setp liteec.watchdog-timeout-ms 15
+
+# Simülasyon backend'i için GPIO loopback (gerçek donanımda 0)
+setp liteec.sim-loopback 0
+
+# ----------------------------------------------------------------------------
+# 3. PID KONTROLCULER - 2026-12-24 GERI EKLENDI (kullanici: "2026-12-24 pid var")
+# ----------------------------------------------------------------------------
+# GECMIS:
+#   2026-12-17: kullanici "pid yok, geri besleme yok" dedi -> PID kaldirildi
+#               (open-loop: motor-pos-fb = motor-pos-cmd ayni net).
+#   2026-12-24: kullanici "pid var" dedi -> PID GERI EKLENDI.
+#               Geri besleme artik GERCEK: FPGA PDI'de sanal encoder var
+#               (step_cmd -> puls/dir -> enc_count -> step_pos_fb), bu yuzden
+#               liteec.axis-0N-position-fb gercek pozisyon geri bildirimi verir.
+#               (liteec.comp 2026-12-24: position-fb artik velocity-mode=1'de
+#                de dolduruluyor; eskiden 0'a zorlaniyordu.)
+#   HOME YOK (kullanici: "home yok") - degismedi.
+#   Eski PID'li HAL: ethercat.hal.bak_20261217_pid
+#   Bu degisiklik oncesi yedek: ethercat.hal.bak_20261224_pid
+#
+# Zincir:  joint.motor-pos-cmd -> pid.command -> pid.output (hiz, mm/s)
+#          -> liteec.axis-0N-velocity-cmd -> RxPDO step_cmd (count/s)
+#          -> FPGA stepgen -> puls -> sanal encoder -> enc_count
+#          -> TxPDO step_pos_fb -> liteec.axis-0N-position-fb (mm)
+#          -> joint.motor-pos-fb + pid.feedback   (kapali cevrim)
+loadrt pid names=pid.x,pid.y,pid.z,pid.a
+
+addf pid.x.do-pid-calcs servo-thread
+addf pid.y.do-pid-calcs servo-thread
+addf pid.z.do-pid-calcs servo-thread
+addf pid.a.do-pid-calcs servo-thread
+
+# En son donanıma yaz
+addf liteec.write servo-thread
+
+# X ekseni PID
+setp pid.x.Pgain     [JOINT_0]P
+setp pid.x.Igain     [JOINT_0]I
+setp pid.x.Dgain     [JOINT_0]D
+setp pid.x.bias      [JOINT_0]BIAS
+setp pid.x.FF0       [JOINT_0]FF0
+setp pid.x.FF1       [JOINT_0]FF1
+setp pid.x.FF2       [JOINT_0]FF2
+setp pid.x.deadband  [JOINT_0]DEADBAND
+# maxoutput BIRIMI: mm/s. liteec.comp velocity-cmd'yi scale ile carpar
+# (rx.step_cmd = velocity_cmd * scale -> count/s), yani HAL tarafi mm/s'dir.
+# Eski (2026-12-17) HAL'de 14000 (count/s) yaziliyordu; artik [JOINT_x]MAX_OUTPUT
+# (mm/s) kullanilir: X=7, Y=7, Z=0.3333, A=20.
+setp pid.x.maxoutput [JOINT_0]MAX_OUTPUT
+setp pid.x.maxerror  0
+setp pid.x.error-previous-target true
+
+# Y ekseni PID
+setp pid.y.Pgain     [JOINT_1]P
+setp pid.y.Igain     [JOINT_1]I
+setp pid.y.Dgain     [JOINT_1]D
+setp pid.y.bias      [JOINT_1]BIAS
+setp pid.y.FF0       [JOINT_1]FF0
+setp pid.y.FF1       [JOINT_1]FF1
+setp pid.y.FF2       [JOINT_1]FF2
+setp pid.y.deadband  [JOINT_1]DEADBAND
+#   Y: [JOINT_1]MAX_OUTPUT = 7 mm/s
+setp pid.y.maxoutput [JOINT_1]MAX_OUTPUT
+setp pid.y.maxerror  0
+setp pid.y.error-previous-target true
+
+# Z ekseni PID
+setp pid.z.Pgain     [JOINT_2]P
+setp pid.z.Igain     [JOINT_2]I
+setp pid.z.Dgain     [JOINT_2]D
+setp pid.z.bias      [JOINT_2]BIAS
+setp pid.z.FF0       [JOINT_2]FF0
+setp pid.z.FF1       [JOINT_2]FF1
+setp pid.z.FF2       [JOINT_2]FF2
+setp pid.z.deadband  [JOINT_2]DEADBAND
+#   Z: [JOINT_2]MAX_OUTPUT = 0.3333 mm/s
+setp pid.z.maxoutput [JOINT_2]MAX_OUTPUT
+setp pid.z.maxerror  0
+setp pid.z.error-previous-target true
+
+# A ekseni PID
+setp pid.a.Pgain     [JOINT_3]P
+setp pid.a.Igain     [JOINT_3]I
+setp pid.a.Dgain     [JOINT_3]D
+setp pid.a.bias      [JOINT_3]BIAS
+setp pid.a.FF0       [JOINT_3]FF0
+setp pid.a.FF1       [JOINT_3]FF1
+setp pid.a.FF2       [JOINT_3]FF2
+setp pid.a.deadband  [JOINT_3]DEADBAND
+#   A: [JOINT_3]MAX_OUTPUT = 20 derece/s
+setp pid.a.maxoutput [JOINT_3]MAX_OUTPUT
+setp pid.a.maxerror  0
+setp pid.a.error-previous-target true
+
+# ----------------------------------------------------------------------------
+# 4. LITEEC EKSEN PARAMETRELERI
+# ----------------------------------------------------------------------------
+# scale: count/mm (fpgaCNC SCALE değerleri)
+# max-velocity / max-acceleration: mm/s ve mm/s^2 (sim backend için)
+setp liteec.axis-00-scale            [JOINT_0]SCALE
+setp liteec.axis-00-max-velocity     [JOINT_0]MAX_VELOCITY
+setp liteec.axis-00-max-acceleration [JOINT_0]MAX_ACCELERATION
+setp liteec.axis-00-velocity-mode    1
+
+setp liteec.axis-01-scale            [JOINT_1]SCALE
+setp liteec.axis-01-max-velocity     [JOINT_1]MAX_VELOCITY
+setp liteec.axis-01-max-acceleration [JOINT_1]MAX_ACCELERATION
+setp liteec.axis-01-velocity-mode    1
+
+setp liteec.axis-02-scale            [JOINT_2]SCALE
+setp liteec.axis-02-max-velocity     [JOINT_2]MAX_VELOCITY
+setp liteec.axis-02-max-acceleration [JOINT_2]MAX_ACCELERATION
+setp liteec.axis-02-velocity-mode    1
+
+setp liteec.axis-03-scale            [JOINT_3]SCALE
+setp liteec.axis-03-max-velocity     [JOINT_3]MAX_VELOCITY
+setp liteec.axis-03-max-acceleration [JOINT_3]MAX_ACCELERATION
+setp liteec.axis-03-velocity-mode    1
+
+# ----------------------------------------------------------------------------
+# 4b. STEPGEN ZAMANLAMA / OLCEK PARAMETRELERI - 2026-12-23 EKLEME
+# ----------------------------------------------------------------------------
+# Kullanici talebi: her eksen icin ayri girilebilir.
+# Degerler ethercat.ini [JOINT_x] bolumunden okunur:
+#   DIRSETUP = 10000   DIRHOLD = 10000   STEPLEN = 5000
+#   STEPSPACE = 5000   STEP_SCALE = 1066.66667
+# Birimler: DIRSETUP/DIRHOLD/STEPLEN/STEPSPACE -> ns,
+#           STEP_SCALE -> count/birim.
+# NOT: FPGA PDI'de gercek stepgen yok (step_cmd -> step_pos_fb echo);
+# bu parametreler saklanir, mevcut davranisi degistirmez.
+setp liteec.axis-00-dirsetup    [JOINT_0]DIRSETUP
+setp liteec.axis-00-dirhold     [JOINT_0]DIRHOLD
+setp liteec.axis-00-steplen     [JOINT_0]STEPLEN
+setp liteec.axis-00-stepspace   [JOINT_0]STEPSPACE
+setp liteec.axis-00-step-scale  [JOINT_0]STEP_SCALE
+
+setp liteec.axis-01-dirsetup    [JOINT_1]DIRSETUP
+setp liteec.axis-01-dirhold     [JOINT_1]DIRHOLD
+setp liteec.axis-01-steplen     [JOINT_1]STEPLEN
+setp liteec.axis-01-stepspace   [JOINT_1]STEPSPACE
+setp liteec.axis-01-step-scale  [JOINT_1]STEP_SCALE
+
+setp liteec.axis-02-dirsetup    [JOINT_2]DIRSETUP
+setp liteec.axis-02-dirhold     [JOINT_2]DIRHOLD
+setp liteec.axis-02-steplen     [JOINT_2]STEPLEN
+setp liteec.axis-02-stepspace   [JOINT_2]STEPSPACE
+setp liteec.axis-02-step-scale  [JOINT_2]STEP_SCALE
+
+setp liteec.axis-03-dirsetup    [JOINT_3]DIRSETUP
+setp liteec.axis-03-dirhold     [JOINT_3]DIRHOLD
+setp liteec.axis-03-steplen     [JOINT_3]STEPLEN
+setp liteec.axis-03-stepspace   [JOINT_3]STEPSPACE
+setp liteec.axis-03-step-scale  [JOINT_3]STEP_SCALE
+
+# User LED blink periyodu (watchdog OK iken): 1000 ms = 1 sn
+setp liteec.led-blink-period-ms 1000
+
+# Motor enable çıkışları aktif-düşük (fpgaCNC ENABLE-MOTOR_INVERT_OUTPUT=TRUE)
+setp liteec.gpio-invert-out-00 1
+setp liteec.gpio-invert-out-01 1
+setp liteec.gpio-invert-out-02 1
+setp liteec.gpio-invert-out-03 1
+
+# ----------------------------------------------------------------------------
+# 5. EKSEN BAGLANTILARI - 2026-12-24 KAPALI CEVRIM (PID + sanal encoder)
+# ----------------------------------------------------------------------------
+# 2026-12-17 OPEN-LOOP (PID yok, motor-pos-fb = motor-pos-cmd) idi.
+# 2026-12-24 (kullanici: "pid var"): PID geri eklendi, geri besleme
+# liteec.axis-0N-position-fb (FPGA sanal encoder -> step_pos_fb) uzerinden.
+# HOME YOK (kullanici: "home yok") - degismedi.
+
+# --- X ekseni (Joint 0) ---
+net x-pos-cmd    joint.0.motor-pos-cmd => pid.x.command liteec.axis-00-position-cmd
+net x-pos-fb     liteec.axis-00-position-fb => joint.0.motor-pos-fb pid.x.feedback
+net x-pid-out    pid.x.output => liteec.axis-00-velocity-cmd
+net x-enable     joint.0.amp-enable-out => liteec.axis-00-enable pid.x.enable liteec.gpio-out-00
+net x-index-enable <=> joint.0.index-enable
+net x-index-enable => liteec.axis-00-index-enable
+
+# --- Y ekseni (Joint 1) ---
+net y-pos-cmd    joint.1.motor-pos-cmd => pid.y.command liteec.axis-01-position-cmd
+net y-pos-fb     liteec.axis-01-position-fb => joint.1.motor-pos-fb pid.y.feedback
+net y-pid-out    pid.y.output => liteec.axis-01-velocity-cmd
+net y-enable     joint.1.amp-enable-out => liteec.axis-01-enable pid.y.enable liteec.gpio-out-01
+net y-index-enable <=> joint.1.index-enable
+net y-index-enable => liteec.axis-01-index-enable
+
+# --- Z ekseni (Joint 2) ---
+# 2026-12-26 EKLEME (kullanici: "pwm1 ayari ... liteetc uygun olarak ekle
+# duzelt"): FoXCNC fpgaLPKFaxis.hal'deki pwm1_input (Z ekseni analog/PWM hiz
+# cikisi) karsiligi buraya baglandi:
+#   FoXCNC: net z-vel-cmd pid.z.output => FoXCNC.stepgen.motor-02.velocity-cmd
+#                                         FoXCNC.pwm.pwm1_input.value
+#   FoXCNC: net z-enable joint.2.amp-enable-out => FoXCNC.stepgen.motor-02.enable
+#                                                  FoXCNC.pwm.pwm1_input.enable
+# => liteec: pwm-01-duty (kanal 1) ve pwm-01-enable ayni netlere eklendi.
+# Ayrintili PWM1 ayarlari icin bkz. bolum 10b (asagida).
+net z-pos-cmd    joint.2.motor-pos-cmd => pid.z.command liteec.axis-02-position-cmd
+net z-pos-fb     liteec.axis-02-position-fb => joint.2.motor-pos-fb pid.z.feedback
+net z-pid-out    pid.z.output => liteec.axis-02-velocity-cmd liteec.pwm-01-duty
+net z-enable     joint.2.amp-enable-out => liteec.axis-02-enable pid.z.enable liteec.gpio-out-02 liteec.pwm-01-enable
+net z-index-enable <=> joint.2.index-enable
+net z-index-enable => liteec.axis-02-index-enable
+
+# --- A ekseni (Joint 3) ---
+net a-pos-cmd    joint.3.motor-pos-cmd => pid.a.command liteec.axis-03-position-cmd
+net a-pos-fb     liteec.axis-03-position-fb => joint.3.motor-pos-fb pid.a.feedback
+net a-pid-out    pid.a.output => liteec.axis-03-velocity-cmd
+net a-enable     joint.3.amp-enable-out => liteec.axis-03-enable pid.a.enable liteec.gpio-out-03
+net a-index-enable <=> joint.3.index-enable
+net a-index-enable => liteec.axis-03-index-enable
+
+# ----------------------------------------------------------------------------
+# 6. HOME ANAHTARLARI - 2026-12-17 KALDIRILDI (switch anahtar bagli degil)
+# ----------------------------------------------------------------------------
+# Kullanici: "home yok ... switch anahtar yok"
+# [TRAJ] NO_FORCE_HOMING = 1 oldugu icin jog/MDI homing gerektirmez.
+# (Eski baglantilar: gpio-in-00/01/02 -> joint.N.home-sw-in)
+
+# ----------------------------------------------------------------------------
+# 7. LIMIT ANAHTARLARI (referansta yorumlu; soft limit kullanılıyor)
+# ----------------------------------------------------------------------------
+#net x-neg-limit liteec.gpio-in-04 => joint.0.neg-lim-sw-in
+#net x-pos-limit liteec.gpio-in-05 => joint.0.pos-lim-sw-in
+#net y-neg-limit liteec.gpio-in-06 => joint.1.neg-lim-sw-in
+#net y-pos-limit liteec.gpio-in-07 => joint.1.pos-lim-sw-in
+#net z-neg-limit liteec.gpio-in-08 => joint.2.neg-lim-sw-in
+#net z-pos-limit liteec.gpio-in-09 => joint.2.pos-lim-sw-in
+
+# ----------------------------------------------------------------------------
+# 8. PROBE - 2026-12-17 KALDIRILDI (home-z net'i kalkti; probe kullanilmiyor)
+# ----------------------------------------------------------------------------
+# (Eski: loadrt debounce + net home-z => debounce.0.0.in
+#        net probe-in debounce.0.0.out => motion.probe-input)
+
+# ----------------------------------------------------------------------------
+# 9. ACIL DURUM (ESTOP)
+# ----------------------------------------------------------------------------
+# 2026-12-19 DUZELTME (GUVENLIK): EtherCAT iletisim hatasi (liteec.error /
+# !liteec.connected) artik E-stop zincirine bagli.
+# ONCEKI DURUM: sadece user-enable-out -> emc-enable-in bagliydi. Kablo
+# kopmasi / FPGA bitstream kaybi / master hatasi durumunda liteec.error=TRUE
+# oluyordu ama LinuxCNC bunu GORMUYORDU (machine.is-on=TRUE, motion-enabled
+# TRUE, estop.is-activated=FALSE olarak calismaya devam ediyordu).
+# YEDEK: ethercat.hal.bak_20261219_estop
+loadrt not  count=1
+loadrt and2 count=2
+addf not.0  servo-thread
+addf and2.0 servo-thread
+addf and2.1 servo-thread
+
+# EtherCAT saglik: connected AND NOT error
+net ecat-error     liteec.error      => not.0.in
+net ecat-no-error  not.0.out         => and2.0.in0
+net ecat-connected liteec.connected  => and2.0.in1
+net ecat-ok        and2.0.out        => and2.1.in0
+
+# E-stop: kullanici enable AND EtherCAT saglik
+net estop-out   <= iocontrol.0.user-enable-out
+net estop-out   => and2.1.in1
+net estop-final and2.1.out => iocontrol.0.emc-enable-in
+
+# Harici estop girişi kullanılacaksa (gpio-in-11):
+#net ext-estop liteec.gpio-in-11 => iocontrol.0.emc-enable-in
+
+# ----------------------------------------------------------------------------
+# 10. SPINDLE — PWM2 (mil) kontrolü  [2026-12-24: FoXCNC PWM2 bloğundan uyarlandı]
+# ----------------------------------------------------------------------------
+# KAYNAK: fpgaCNC (litexcnc) HAL'indeki "PWM2 Çıkışı: Mil (Spindle) Kontrolü"
+# bloğu. litexcnc'te PWM bir donanım modülüdür (FoXCNC.pwm.pwm2_input.*);
+# bu projede (liteethercat + liteec) PWM değerleri EtherCAT PDO içinde
+# taşınır (RxPDO: pwm_duty[5] + pwm_enable). Bu yüzden pin adları değişir:
+#
+#   FoXCNC (litexcnc)                    liteec (bu proje)
+#   ----------------------------------   --------------------------------------
+#   FoXCNC.pwm.pwm2_input.enable      -> liteec.spindle-0-enable   (PDO pwm_enable bit0)
+#   FoXCNC.pwm.pwm2_input.value       -> liteec.spindle-0-speed-cmd (PDO pwm_duty[0])
+#   FoXCNC.pwm.pwm2_input.scale       -> liteec.spindle-0-scale    (param, 0..10000 duty)
+#   pwm-freq / offset / min-dc /       -> KARSILIGI YOK (asagiya bak)
+#   max-dc / invert-output / dither-pwm
+#
+# NOT (kanal numarasi): liteec.comp'te PWM kanal 0 = spindle-0'dir; duty/enable
+#   spindle-0-* pinlerinden alinir (comp: rx.pwm_duty[0] = spindle_0_speed_cmd *
+#   spindle_0_scale). liteec.pwm-00-* pinleri kanal 0 icin KULLANILMAZ;
+#   pwm-01..04 pinleri 1..4 numarali serbest PWM kanallaridir.
+#
+# NOT (FPGA): PWM URETECI ARTIK FPGA'DA VAR (2026-12-24 M4):
+#   liteethercat/ethercat_pwm.py (PwmGenerator) - 5 kanal, 1 kHz @ 20 MHz
+#   (period 20000, width = duty*2), watchdog failsafe'li (wd_ok=0 -> cikis 0).
+#   Cikis pinleri (ethercat_soc.py PWM_PINS / PWM_DIR_PINS):
+#     pwm-00: pwm C4 (J1:1) , dir D4 (J1:2)
+#     pwm-01: pwm F3 (J2:1) , dir F5 (J2:2)
+#     pwm-02: pwm G5 (J3:1) , dir H5 (J3:2)
+#     pwm-03: pwm C1 (J4:1) , dir D1 (J4:2)
+#     pwm-04: pwm G2 (J5:1) , dir G1 (J5:2)   [J1..J8 = OUTPUT buffer]
+#   FoXCNC'teki pwm-freq (1000 Hz) -> FPGA'da SABIT 1 kHz.
+#   2026-12-26 GUNCELLEME: offset / min-dc / max-dc artik VAR
+#   (pwm-##-offset/min-dc/max-dc + spindle-0-offset/min-dc/max-dc;
+#    litexcnc_pwm.c semantigi). invert-output / dither-pwm KARSILIGI YOK.
+
+# --- Mil enable (M3/M4 ile 1, M5 ile 0) -> PDO pwm_enable bit0 ---
+net spindle-on        spindle.0.on => liteec.spindle-0-enable
+
+# --- Mil hiz komutu -> PDO pwm_duty[0] ---
+# 2026-12-24 DUZELTME (litexcnc pwmdirection semantigi):
+#   liteec.spindle-0-speed-cmd ISARETLIDIR -> spindle.0.speed-out kullanilir.
+#   M3 (CW)  : speed-out = +RPM  -> dir = 0, duty = |v| * scale
+#   M4 (CCW) : speed-out = -RPM  -> dir = 1, duty = |v| * scale
+#   (comp: spindle-0-dir pini + PDO dir alani bit4)
+net spindle-speed-cmd spindle.0.speed-out => liteec.spindle-0-speed-cmd
+
+# --- Olcek: RPM -> duty (0..10000 = %0..%100, 0.01% birim) ---
+# 12000 RPM -> 10000 (%100)  =>  scale = 10000 / 12000 = 0.8333
+# (FoXCNC'te scale 3000 idi cunku orada duty birimi farkliydi: max-dc 0.98 ->
+#  3000 Hz; liteec'te duty 16-bit 0..10000 araligidir.)
+setp liteec.spindle-0-scale 0.8333
+
+# --- Yon: M3 -> gpio-out-04 (CW), M4 -> gpio-out-05 (CCW) ---
+# (FoXCNC uyumu icin korunur)
+# 2026-12-26 NOT (kullanici: "pin adres tablosunda da goster"):
+#   gpio-out-04/05 PDO alanidir (gpio_out[48] bit4/bit5) ve FIZIKSEL PIN
+#   SURMEZ: DEBUG_PINS_ENABLE=0 iken debug_j* kaynaklari request edilmez
+#   (ethercat_soc.py:307) -> gpio_out hicbir pad'e baglanmaz; gpio_in ise
+#   gpio_out ECHO'sudur. Yani bu iki netin konnektor pin karsiligi YOKTUR.
+#   M3/M4 yonu FIZIKSEL olarak liteec.spindle-0-dir -> J1:2 = D4 pininden
+#   cikar (asagidaki bolum). Ayrinti: docs/PIN_ADRES_TABLOSU.md bolum 3e.
+net spindle-cw        spindle.0.forward => liteec.gpio-out-04
+net spindle-ccw       spindle.0.reverse => liteec.gpio-out-05
+
+# --- Yon (litexcnc pwmdirection): liteec.spindle-0-dir (0=ileri, 1=geri) ---
+# Bu bir OUT pindir (comp hesaplar: speed-cmd < 0 -> 1). FPGA'da pwm-00 dir
+# cikisi (PWM_DIR_PINS = D4 / J1:2) bu pini izler. HAL'de tuketici pin
+# olmadigi icin net TANIMLANMAZ; izlemek icin:
+#   halcmd getp liteec.spindle-0-dir
+#   halcmd getp liteec.spindle-0-pwm     (duty orani 0..1)
+
+# ----------------------------------------------------------------------------
+# 10b. PWM1 — Z EKSENI (FoXCNC pwm1_input karsiligi)   [2026-12-26 EKLENDI]
+# ----------------------------------------------------------------------------
+# KAYNAK: /home/tevfik/Masaüstü/okuldakiCNC/BahtiStepperOkulCnc2026Yedek/
+#         BahtiStepperOkulCnc2026/fpgaCNC/fpgaLPKFaxis.hal  (bolum 2, satir 75-98)
+#         + FoXCNC_5a-75e_v8.2_StepperTest.json (pwm1_input: pwmdirection)
+#         + litexcnc driver/modules/litexcnc_pwm.c (duty hesabi)
+#
+# litexcnc PWM semantigi (litexcnc_pwm.c, birebir):
+#     duty = value / scale + offset
+#     if (duty < 0) { duty = -duty; direction = 1; } else direction = 0;
+#     duty = clamp(duty, min_dc, max_dc)
+#     period = clock_freq / pwm_freq ; width = period * duty
+#
+# FoXCNC (litexcnc) -> liteec (bu proje) eslemesi:
+#   FoXCNC.pwm.pwm1_input.value        -> liteec.pwm-01-duty     (kanal 1)
+#   FoXCNC.pwm.pwm1_input.enable       -> liteec.pwm-01-enable   (kanal 1)
+#   FoXCNC.pwm.pwm1_input.direction    -> liteec.pwm-01-dir      (kanal 1, OUT)
+#   FoXCNC.pwm.pwm1_input.scale        -> liteec.pwm-01-scale    (birim farki!)
+#   FoXCNC.pwm.pwm1_input.offset       -> liteec.pwm-01-offset   (birim farki!)
+#   FoXCNC.pwm.pwm1_input.min-dc       -> liteec.pwm-01-min-dc   (birim farki!)
+#   FoXCNC.pwm.pwm1_input.max-dc       -> liteec.pwm-01-max-dc   (birim farki!)
+#   FoXCNC.pwm.pwm1_input.pwm-freq     -> FPGA'da SABIT 1 kHz (karsiligi yok)
+#   FoXCNC.pwm.pwm1_input.invert-output-> KARSILIGI YOK (false idi)
+#   FoXCNC.pwm.pwm1_input.dither-pwm   -> KARSILIGI YOK (false idi)
+#
+# BIRIM FARKI (ONEMLI): litexcnc'te duty 0.0..1.0 oranidir; liteec'te duty
+# 0..10000 (0.01% adim) birimidir. Bu yuzden:
+#   scale  : liteec_scale  = 10000 / foxcnc_scale
+#   offset : liteec_offset = foxcnc_offset * 10000
+#   min-dc : liteec_min_dc = foxcnc_min_dc * 10000
+#   max-dc : liteec_max_dc = foxcnc_max_dc * 10000
+#
+# FoXCNC degerleri (fpgaLPKFaxis.hal):
+#   pwm-freq 1000 | scale 0.3333 | offset 0.005 | min-dc 0.1 | max-dc 0.980
+#   invert-output false | dither-pwm false
+# => liteec karsiliklari:
+#   scale  = 10000 / 0.3333 = 30003.0
+#   offset = 0.005 * 10000  = 50
+#   min-dc = 0.1   * 10000  = 1000
+#   max-dc = 0.980 * 10000  = 9800
+#
+# DOGRULAMA (JOINT_2 MAX_VELOCITY = 0.3333 mm/s):
+#   value = 0.3333 -> 0.3333*30003 + 50 = 10000 -> clamp 9800  (%98)  [FoXCNC: 1.005 -> 0.98]
+#   value = 0.1    -> 0.1*30003 + 50    = 3050  -> %30.5             [FoXCNC: 0.305 -> %30.5]
+#   value = 0      -> 0 + 50            = 50    -> clamp 1000 (%10)  [FoXCNC: 0.005 -> 0.1]
+#   value < 0      -> duty = |duty|, dir = 1 (geri)                  [FoXCNC: ayni]
+#
+# FIZIKSEL PIN (kanal 1 = pwm-01): pwm = J2:1 = F3 , dir = J2:2 = F5
+#   (ethercat_soc.py PWM_PINS="C4,F3,G5,C1,G2" / PWM_DIR_PINS="D4,F5,H5,D1,G1")
+#   NOT: FoXCNC'te pwm1_input j8:0/j8:1 idi; bu kartta J2:1/J2:2 secildi.
+
+setp liteec.pwm-01-scale   30003.0
+setp liteec.pwm-01-offset  50.0
+setp liteec.pwm-01-min-dc  1000.0
+setp liteec.pwm-01-max-dc  9800.0
+
+# --- invert-output (2026-12-26 EKLENDI; FoXCNC pwm1_input.invert-output) ---
+# litexcnc pwm.py: output_function(pads, value, direction, invert) ->
+#   pads.pwm.eq(value ^ invert) ; pads.direction.eq(direction ^ invert)
+# enable=0 iken de: output_function(pads, 0, 0, invert) -> pwm = invert
+# => FIZIKSEL CIKIS (pwm + dir) XOR'lanir. PDO: RxPDO offset 42 (pwm_invert).
+#   false (0) : normal polarite (aktif HIGH)   [FoXCNC pwm1_input: false]
+#   true  (1) : ters polarite (aktif LOW)      [harici devre tersliyorsa]
+# NOT: spindle (kanal 0) icin FoXCNC'te invert-output TRUE idi; bu kartta
+#   M3/M4/M5 olcumleri invert=0 ile DOGRULANDI -> spindle-0-invert-output
+#   varsayilan 0 birakildi (gerekirse setp ile 1 yapilir).
+setp liteec.pwm-01-invert-output 0
+
+# value  -> z-pid-out neti (yukarida: pid.z.output => ... liteec.pwm-01-duty)
+# enable -> z-enable  neti (yukarida: joint.2.amp-enable-out => ... liteec.pwm-01-enable)
+# dir    -> liteec.pwm-01-dir (OUT pin; comp hesaplar: duty < 0 -> 1)
+# Izlemek icin:
+#   halcmd getp liteec.pwm-01-duty     (komut, mm/s)
+#   halcmd getp liteec.pwm-01-dir      (0 = ileri, 1 = geri)
+#   halcmd getp liteec.pwm-01-enable   (Z enable ile ayni)
+
+# ----------------------------------------------------------------------------
+# 11. DIGER DIJITAL CIKISLAR (fpgaCNC j04/j05 sabit seviyeleri)
+# ----------------------------------------------------------------------------
+setp liteec.gpio-out-06 1
+setp liteec.gpio-out-07 1
+
+# ----------------------------------------------------------------------------
+# 12. TAKIM DEGISIMI (manuel)
+# ----------------------------------------------------------------------------
+loadusr -W hal_manualtoolchange
+net tool-change iocontrol.0.tool-change => hal_manualtoolchange.change
+net tool-changed iocontrol.0.tool-changed <= hal_manualtoolchange.changed
+net tool-number iocontrol.0.tool-prep-number => hal_manualtoolchange.number
+net tool-prepare-loopback iocontrol.0.tool-prepare => iocontrol.0.tool-prepared

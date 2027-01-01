@@ -1,0 +1,1606 @@
+{
+  "module_type": "encoder",
+  "instances": [
+    {
+      "pin_A": "j9:0",
+      "pin_B": "j9:1",
+      "pin_Z": "j9:2",
+      "name": "enc-motor-00"
+    },
+    {
+      "pin_A": "j10:0",
+      "pin_B": "j10:1",
+      "pin_Z": "j10:2",
+      "name": "enc-motor-01"
+    },
+    {
+      "pin_A": "j11:0",
+      "pin_B": "j11:1",
+      "pin_Z": "j11:2",
+      "name": "enc-motor-02"
+    },
+    {
+      "pin_A": "j12:0",
+      "pin_B": "j12:1",
+      "pin_Z": "j12:2",
+      "name": "enc-motor-03"
+    }
+  ],
+  "pin_inventory_note": "2026-12-24: Colorlight 5A-75E V8.2 (= litex-boards '6.0' pinout) TUM pinler. [X]=kullanilan, [ ]=kullanilmayan. Kaynak: litex-boards _connectors_v6_0/_io_v6_0 + ethercat_soc.py (ENC_PINS, PWM_PINS, PWM_DIR_PINS, UART_TX_PIN/UART_RX_PIN). Kullanici donanim degisikligi: J1-J8 OUTPUT buffer, J9-J16 INPUT buffer. 2026-12-24 (M4 PWM, litexcnc pwmdirection semasi, 5 KANALIN TAMAMI pwmdirection): pwm-00 (spindle) pwm j1:0 (C4) + dir j1:1 (D4); pwm-01 j2:0 (F3) + j2:1 (F5); pwm-02 j3:0 (G5) + j3:1 (H5); pwm-03 j4:0 (C1) + j4:1 (D1); pwm-04 j5:0 (G2) + j5:1 (G1).",
+  "pin_inventory_summary": {
+    "total": 134,
+    "used": 123,
+    "unused": 11
+  },
+  "pin_inventory": [
+    {
+      "pin": "j1:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "C4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-00 pwm (spindle (M3/M4/M5)) - dir: j1:1 (D4)"
+    },
+    {
+      "pin": "j1:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "D4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-00 direction (spindle (M3/M4/M5)) - pwm: j1:0 (C4)"
+    },
+    {
+      "pin": "j1:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "E4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[04] spindle-cw"
+    },
+    {
+      "pin": "j1:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "D3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[05] spindle-ccw"
+    },
+    {
+      "pin": "j1:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "E3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[06] coolant"
+    },
+    {
+      "pin": "j1:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "F4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[00] output1"
+    },
+    {
+      "pin": "j1:7",
+      "connectors": "j1..j16 pin 8",
+      "hub75_pin": 8,
+      "signal": "E",
+      "fpga": "N4",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j1:8",
+      "connectors": "j1..j16 pin 9",
+      "hub75_pin": 9,
+      "signal": "A",
+      "fpga": "N5",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j1:9",
+      "connectors": "j1..j16 pin 10",
+      "hub75_pin": 10,
+      "signal": "B",
+      "fpga": "N3",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j1:10",
+      "connectors": "j1..j16 pin 11",
+      "hub75_pin": 11,
+      "signal": "C",
+      "fpga": "P3",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j1:11",
+      "connectors": "j1..j16 pin 12",
+      "hub75_pin": 12,
+      "signal": "D",
+      "fpga": "P4",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j1:12",
+      "connectors": "j1..j16 pin 13",
+      "hub75_pin": 13,
+      "signal": "CLK",
+      "fpga": "M3",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j1:13",
+      "connectors": "j1..j16 pin 14",
+      "hub75_pin": 14,
+      "signal": "STB",
+      "fpga": "N1",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j1:14",
+      "connectors": "j1..j16 pin 15",
+      "hub75_pin": 15,
+      "signal": "OE",
+      "fpga": "M4",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "HUB75 shared bus (E/A/B/C/D/CLK/STB/OE) - bu projede kullanilmiyor"
+    },
+    {
+      "pin": "j2:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "F3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-01 pwm (Z ekseni (FoXCNC pwm1_input)) - dir: j2:1 (F5)"
+    },
+    {
+      "pin": "j2:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "F5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-01 direction (Z ekseni (FoXCNC pwm1_input)) - pwm: j2:0 (F3)"
+    },
+    {
+      "pin": "j2:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "G3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[01] output2"
+    },
+    {
+      "pin": "j2:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "G4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[02] output3"
+    },
+    {
+      "pin": "j2:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "H3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[03] output4"
+    },
+    {
+      "pin": "j2:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "H4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[07] output5"
+    },
+    {
+      "pin": "j3:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "G5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-02 pwm (serbest kanal 2) - dir: j3:1 (H5)"
+    },
+    {
+      "pin": "j3:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "H5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-02 direction (serbest kanal 2) - pwm: j3:0 (G5)"
+    },
+    {
+      "pin": "j3:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "J5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[08] output6"
+    },
+    {
+      "pin": "j3:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "J4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[09] output7"
+    },
+    {
+      "pin": "j3:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "B1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[10] output8"
+    },
+    {
+      "pin": "j3:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "C2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[11] output9"
+    },
+    {
+      "pin": "j4:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "C1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-03 pwm (serbest kanal 3) - dir: j4:1 (D1)"
+    },
+    {
+      "pin": "j4:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "D1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-03 direction (serbest kanal 3) - pwm: j4:0 (C1)"
+    },
+    {
+      "pin": "j4:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "E2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[12] output10"
+    },
+    {
+      "pin": "j4:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "E1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[13] output11"
+    },
+    {
+      "pin": "j4:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "F2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[14] output12"
+    },
+    {
+      "pin": "j4:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "F1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[15] output13"
+    },
+    {
+      "pin": "j5:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "G2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-04 pwm (YEDEK kanal (HAL'de bagli degil)) - dir: j5:1 (G1)"
+    },
+    {
+      "pin": "j5:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "G1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "pwm pwm-04 direction (YEDEK kanal (HAL'de bagli degil)) - pwm: j5:0 (G2)"
+    },
+    {
+      "pin": "j5:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "H2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[16] output14"
+    },
+    {
+      "pin": "j5:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "K5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[17] output15"
+    },
+    {
+      "pin": "j5:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "K4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[18] output16"
+    },
+    {
+      "pin": "j5:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "L3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[19] output17"
+    },
+    {
+      "pin": "j6:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "L4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[20] output18"
+    },
+    {
+      "pin": "j6:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "L5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-00 (X) step  (L5)"
+    },
+    {
+      "pin": "j6:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "P2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-00 (X) dir   (P2)"
+    },
+    {
+      "pin": "j6:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "R2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-01 (Y) step  (R2)"
+    },
+    {
+      "pin": "j6:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "T2",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "-"
+    },
+    {
+      "pin": "j6:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "R3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-01 (Y) dir   (R3)"
+    },
+    {
+      "pin": "j7:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "T3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[21] output19"
+    },
+    {
+      "pin": "j7:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "R4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-02 (Z) step  (R4)"
+    },
+    {
+      "pin": "j7:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "M5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-02 (Z) dir   (M5)"
+    },
+    {
+      "pin": "j7:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "P5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[22] output20"
+    },
+    {
+      "pin": "j7:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "N6",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-03 (A) step  (N6)"
+    },
+    {
+      "pin": "j7:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "N7",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "stepgen axis-03 (A) dir   (N7)"
+    },
+    {
+      "pin": "j8:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "P7",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[23] output21"
+    },
+    {
+      "pin": "j8:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "M7",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[24] output22"
+    },
+    {
+      "pin": "j8:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "P8",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[25] output23"
+    },
+    {
+      "pin": "j8:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "R8",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[26] output24"
+    },
+    {
+      "pin": "j8:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "M8",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-out[27] output25"
+    },
+    {
+      "pin": "j8:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "M9",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "-"
+    },
+    {
+      "pin": "j9:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "P11",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-00 pin_A"
+    },
+    {
+      "pin": "j9:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "N11",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-00 pin_B"
+    },
+    {
+      "pin": "j9:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "M11",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-00 pin_Z"
+    },
+    {
+      "pin": "j9:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "T13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[03] input1"
+    },
+    {
+      "pin": "j9:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "R12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[04] input2"
+    },
+    {
+      "pin": "j9:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "R13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[05] input3"
+    },
+    {
+      "pin": "j10:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "R14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-01 pin_A"
+    },
+    {
+      "pin": "j10:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "T14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-01 pin_B"
+    },
+    {
+      "pin": "j10:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "D16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-01 pin_Z"
+    },
+    {
+      "pin": "j10:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "C15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[06] input4"
+    },
+    {
+      "pin": "j10:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "C16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[07] input5"
+    },
+    {
+      "pin": "j10:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "B16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[08] input6"
+    },
+    {
+      "pin": "j11:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "B15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-02 pin_A"
+    },
+    {
+      "pin": "j11:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "C14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-02 pin_B"
+    },
+    {
+      "pin": "j11:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "T15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-02 pin_Z"
+    },
+    {
+      "pin": "j11:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "P15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[09] input7"
+    },
+    {
+      "pin": "j11:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "R15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[10] input8"
+    },
+    {
+      "pin": "j11:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "P12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[11] input9"
+    },
+    {
+      "pin": "j12:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "P13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-03 pin_A"
+    },
+    {
+      "pin": "j12:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "N12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-03 pin_B"
+    },
+    {
+      "pin": "j12:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "N13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "encoder enc-motor-03 pin_Z"
+    },
+    {
+      "pin": "j12:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "M12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[12] input10"
+    },
+    {
+      "pin": "j12:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "P14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[13] input11"
+    },
+    {
+      "pin": "j12:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "N14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[14] input12"
+    },
+    {
+      "pin": "j13:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "H15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[00] alarm-x"
+    },
+    {
+      "pin": "j13:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "H14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[01] alarm-y"
+    },
+    {
+      "pin": "j13:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "G16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[02] probe"
+    },
+    {
+      "pin": "j13:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "F16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[15] input13"
+    },
+    {
+      "pin": "j13:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "G15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[16] input14"
+    },
+    {
+      "pin": "j13:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "F15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[17] input15"
+    },
+    {
+      "pin": "j14:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "E15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[18] input16"
+    },
+    {
+      "pin": "j14:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "E16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[19] input17"
+    },
+    {
+      "pin": "j14:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "L12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[20] input18"
+    },
+    {
+      "pin": "j14:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "L13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[21] input19"
+    },
+    {
+      "pin": "j14:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "M14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[22] input20"
+    },
+    {
+      "pin": "j14:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "L14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[23] input21"
+    },
+    {
+      "pin": "j15:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "J13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[24] input22"
+    },
+    {
+      "pin": "j15:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "K13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[25] input23"
+    },
+    {
+      "pin": "j15:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "J12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[26] input24"
+    },
+    {
+      "pin": "j15:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "H13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[27] input25"
+    },
+    {
+      "pin": "j15:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "H12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[28] input26"
+    },
+    {
+      "pin": "j15:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "G12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[29] input27"
+    },
+    {
+      "pin": "j16:0",
+      "hub75_pin": 1,
+      "signal": "R0",
+      "fpga": "G14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "SERIAL_TERM rx (duz UART 9600 8N1) fpga<<<<rx ; UARTBone rx (opsiyonel: UARTBONE_ENABLE=1) fpga<<<<rx"
+    },
+    {
+      "pin": "j16:1",
+      "hub75_pin": 2,
+      "signal": "G0",
+      "fpga": "G13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[30] input28"
+    },
+    {
+      "pin": "j16:2",
+      "hub75_pin": 3,
+      "signal": "B0",
+      "fpga": "F12",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[31] input29"
+    },
+    {
+      "pin": "j16:4",
+      "hub75_pin": 5,
+      "signal": "R1",
+      "fpga": "F13",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[32] input30"
+    },
+    {
+      "pin": "j16:5",
+      "hub75_pin": 6,
+      "signal": "G1",
+      "fpga": "F14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[33] input31"
+    },
+    {
+      "pin": "j16:6",
+      "hub75_pin": 7,
+      "signal": "B1",
+      "fpga": "E14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "gpio-in[34] input32"
+    },
+    {
+      "pin": "clk25",
+      "hub75_pin": null,
+      "signal": "clk25",
+      "fpga": "P6",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "clk25 (25 MHz osilator, sys_clk)"
+    },
+    {
+      "pin": "eth0 mdc",
+      "hub75_pin": null,
+      "signal": "eth0 mdc",
+      "fpga": "R5",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 mdc; eth1 mdc"
+    },
+    {
+      "pin": "eth0 mdio",
+      "hub75_pin": null,
+      "signal": "eth0 mdio",
+      "fpga": "T4",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 mdio; eth1 mdio"
+    },
+    {
+      "pin": "eth0 rst_n",
+      "hub75_pin": null,
+      "signal": "eth0 rst_n",
+      "fpga": "R6",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 rst_n; eth1 rst_n"
+    },
+    {
+      "pin": "eth0 rx_ctl",
+      "hub75_pin": null,
+      "signal": "eth0 rx_ctl",
+      "fpga": "J2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 rx_ctl"
+    },
+    {
+      "pin": "eth0 rx_data[0]",
+      "hub75_pin": null,
+      "signal": "eth0 rx_data[0]",
+      "fpga": "K2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 rx_data[0]"
+    },
+    {
+      "pin": "eth0 rx_data[1]",
+      "hub75_pin": null,
+      "signal": "eth0 rx_data[1]",
+      "fpga": "J3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 rx_data[1]"
+    },
+    {
+      "pin": "eth0 rx_data[2]",
+      "hub75_pin": null,
+      "signal": "eth0 rx_data[2]",
+      "fpga": "K1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 rx_data[2]"
+    },
+    {
+      "pin": "eth0 rx_data[3]",
+      "hub75_pin": null,
+      "signal": "eth0 rx_data[3]",
+      "fpga": "K3",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 rx_data[3]"
+    },
+    {
+      "pin": "eth0 tx_ctl",
+      "hub75_pin": null,
+      "signal": "eth0 tx_ctl",
+      "fpga": "L2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 tx_ctl"
+    },
+    {
+      "pin": "eth0 tx_data[0]",
+      "hub75_pin": null,
+      "signal": "eth0 tx_data[0]",
+      "fpga": "M2",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 tx_data[0]"
+    },
+    {
+      "pin": "eth0 tx_data[1]",
+      "hub75_pin": null,
+      "signal": "eth0 tx_data[1]",
+      "fpga": "M1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 tx_data[1]"
+    },
+    {
+      "pin": "eth0 tx_data[2]",
+      "hub75_pin": null,
+      "signal": "eth0 tx_data[2]",
+      "fpga": "P1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 tx_data[2]"
+    },
+    {
+      "pin": "eth0 tx_data[3]",
+      "hub75_pin": null,
+      "signal": "eth0 tx_data[3]",
+      "fpga": "R1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth0 tx_data[3]"
+    },
+    {
+      "pin": "eth1 rx_ctl",
+      "hub75_pin": null,
+      "signal": "eth1 rx_ctl",
+      "fpga": "P16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 rx_ctl"
+    },
+    {
+      "pin": "eth1 rx_data[0]",
+      "hub75_pin": null,
+      "signal": "eth1 rx_data[0]",
+      "fpga": "M15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 rx_data[0]"
+    },
+    {
+      "pin": "eth1 rx_data[1]",
+      "hub75_pin": null,
+      "signal": "eth1 rx_data[1]",
+      "fpga": "R16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 rx_data[1]"
+    },
+    {
+      "pin": "eth1 rx_data[2]",
+      "hub75_pin": null,
+      "signal": "eth1 rx_data[2]",
+      "fpga": "L15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 rx_data[2]"
+    },
+    {
+      "pin": "eth1 rx_data[3]",
+      "hub75_pin": null,
+      "signal": "eth1 rx_data[3]",
+      "fpga": "L16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 rx_data[3]"
+    },
+    {
+      "pin": "eth1 tx_ctl",
+      "hub75_pin": null,
+      "signal": "eth1 tx_ctl",
+      "fpga": "K14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 tx_ctl"
+    },
+    {
+      "pin": "eth1 tx_data[0]",
+      "hub75_pin": null,
+      "signal": "eth1 tx_data[0]",
+      "fpga": "K16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 tx_data[0]"
+    },
+    {
+      "pin": "eth1 tx_data[1]",
+      "hub75_pin": null,
+      "signal": "eth1 tx_data[1]",
+      "fpga": "J15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 tx_data[1]"
+    },
+    {
+      "pin": "eth1 tx_data[2]",
+      "hub75_pin": null,
+      "signal": "eth1 tx_data[2]",
+      "fpga": "J14",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 tx_data[2]"
+    },
+    {
+      "pin": "eth1 tx_data[3]",
+      "hub75_pin": null,
+      "signal": "eth1 tx_data[3]",
+      "fpga": "K15",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth1 tx_data[3]"
+    },
+    {
+      "pin": "eth_clocks0 rx",
+      "hub75_pin": null,
+      "signal": "eth_clocks0 rx",
+      "fpga": "J1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth_clocks0 rx"
+    },
+    {
+      "pin": "eth_clocks0 tx",
+      "hub75_pin": null,
+      "signal": "eth_clocks0 tx",
+      "fpga": "L1",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth_clocks0 tx"
+    },
+    {
+      "pin": "eth_clocks1 rx",
+      "hub75_pin": null,
+      "signal": "eth_clocks1 rx",
+      "fpga": "M16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth_clocks1 rx"
+    },
+    {
+      "pin": "eth_clocks1 tx",
+      "hub75_pin": null,
+      "signal": "eth_clocks1 tx",
+      "fpga": "J16",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "eth_clocks1 tx"
+    },
+    {
+      "pin": "user_btn_n",
+      "hub75_pin": null,
+      "signal": "user_btn_n",
+      "fpga": "R7",
+      "mark": "[ ]",
+      "used": false,
+      "used_by": "user_btn_n (KEY+) - BOSTA (ileride reset/KEY)"
+    },
+    {
+      "pin": "user_led_n",
+      "hub75_pin": null,
+      "signal": "user_led_n",
+      "fpga": "T6",
+      "mark": "[X]",
+      "used": true,
+      "used_by": "user_led_n (DATA_LED-, watchdog blink)"
+    }
+  ],
+  "pwm_module": {
+    "module_type": "pwm",
+    "note": "2026-12-24 M4: PWM ureteci FPGA'da (liteethercat/ethercat_pwm.py PwmGenerator). 5 kanal, 1 kHz @ 20 MHz (period 20000, width=duty*2), duty 0..10000 = %0..%100 (RxPDO pwm_duty[5] offset 8..17, pwm_enable offset 18, yon: dir alani offset 20..21 bit4..8). Watchdog failsafe: wd_ok=0 -> cikis 0. Sema litexcnc pwm.html ile ayni: pins.output_type = pwmdirection (pwm + direction). 5 KANALIN TAMAMI pwmdirection.",
+    "instances": [
+      {
+        "name": "pwm-00",
+        "pins": {
+          "output_type": "pwmdirection",
+          "pwm": "j1:0",
+          "direction": "j1:1"
+        },
+        "fpga": {
+          "pwm": "C4",
+          "direction": "D4"
+        },
+        "hal_pins": {
+          "pwm": "liteec.spindle-0-pwm",
+          "dir": "liteec.spindle-0-dir",
+          "enable": "liteec.spindle-0-enable",
+          "value": "liteec.spindle-0-speed-cmd"
+        },
+        "note": "spindle (M3/M4/M5): value=spindle.0.speed-out (isaretli RPM), dir=0 ileri/CW, dir=1 geri/CCW, pwm=duty 0..1"
+      },
+      {
+        "name": "pwm-01",
+        "pins": {
+          "output_type": "pwmdirection",
+          "pwm": "j2:0",
+          "direction": "j2:1"
+        },
+        "fpga": {
+          "pwm": "F3",
+          "direction": "F5"
+        },
+        "hal_pins": {
+          "pwm": "liteec.pwm-01-duty",
+          "dir": "liteec.pwm-01-dir",
+          "enable": "liteec.pwm-01-enable"
+        },
+        "note": "serbest PWM kanal 1 (pwmdirection)"
+      },
+      {
+        "name": "pwm-02",
+        "pins": {
+          "output_type": "pwmdirection",
+          "pwm": "j3:0",
+          "direction": "j3:1"
+        },
+        "fpga": {
+          "pwm": "G5",
+          "direction": "H5"
+        },
+        "hal_pins": {
+          "pwm": "liteec.pwm-02-duty",
+          "dir": "liteec.pwm-02-dir",
+          "enable": "liteec.pwm-02-enable"
+        },
+        "note": "serbest PWM kanal 2 (pwmdirection)"
+      },
+      {
+        "name": "pwm-03",
+        "pins": {
+          "output_type": "pwmdirection",
+          "pwm": "j4:0",
+          "direction": "j4:1"
+        },
+        "fpga": {
+          "pwm": "C1",
+          "direction": "D1"
+        },
+        "hal_pins": {
+          "pwm": "liteec.pwm-03-duty",
+          "dir": "liteec.pwm-03-dir",
+          "enable": "liteec.pwm-03-enable"
+        },
+        "note": "serbest PWM kanal 3 (pwmdirection)"
+      },
+      {
+        "name": "pwm-04",
+        "pins": {
+          "output_type": "pwmdirection",
+          "pwm": "j5:0",
+          "direction": "j5:1"
+        },
+        "fpga": {
+          "pwm": "G2",
+          "direction": "G1"
+        },
+        "hal_pins": {
+          "pwm": "liteec.pwm-04-duty",
+          "dir": "liteec.pwm-04-dir",
+          "enable": "liteec.pwm-04-enable"
+        },
+        "note": "serbest PWM kanal 4 (pwmdirection)"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "module_type": "encoder",
+      "instances": [
+        {
+          "pin_A": "j9:0",
+          "pin_B": "j9:1",
+          "pin_Z": "j9:2",
+          "name": "enc-motor-00"
+        },
+        {
+          "pin_A": "j10:0",
+          "pin_B": "j10:1",
+          "pin_Z": "j10:2",
+          "name": "enc-motor-01"
+        },
+        {
+          "pin_A": "j11:0",
+          "pin_B": "j11:1",
+          "pin_Z": "j11:2",
+          "name": "enc-motor-02"
+        },
+        {
+          "pin_A": "j12:0",
+          "pin_B": "j12:1",
+          "pin_Z": "j12:2",
+          "name": "enc-motor-03"
+        }
+      ]
+    },
+    {
+      "module_type": "pwm",
+      "instances": [
+        {
+          "name": "pwm-00",
+          "pins": {
+            "output_type": "pwmdirection",
+            "pwm": "j1:0",
+            "direction": "j1:1"
+          },
+          "fpga": {
+            "pwm": "C4",
+            "direction": "D4"
+          },
+          "hal_pins": {
+            "pwm": "liteec.spindle-0-pwm",
+            "dir": "liteec.spindle-0-dir",
+            "enable": "liteec.spindle-0-enable",
+            "value": "liteec.spindle-0-speed-cmd"
+          },
+          "note": "spindle (M3/M4/M5): value=spindle.0.speed-out (isaretli RPM), dir=0 ileri/CW, dir=1 geri/CCW, pwm=duty 0..1"
+        },
+        {
+          "name": "pwm-01",
+          "pins": {
+            "output_type": "pwmdirection",
+            "pwm": "j2:0",
+            "direction": "j2:1"
+          },
+          "fpga": {
+            "pwm": "F3",
+            "direction": "F5"
+          },
+          "hal_pins": {
+            "pwm": "liteec.pwm-01-duty",
+            "dir": "liteec.pwm-01-dir",
+            "enable": "liteec.pwm-01-enable"
+          },
+          "note": "serbest PWM kanal 1 (pwmdirection)"
+        },
+        {
+          "name": "pwm-02",
+          "pins": {
+            "output_type": "pwmdirection",
+            "pwm": "j3:0",
+            "direction": "j3:1"
+          },
+          "fpga": {
+            "pwm": "G5",
+            "direction": "H5"
+          },
+          "hal_pins": {
+            "pwm": "liteec.pwm-02-duty",
+            "dir": "liteec.pwm-02-dir",
+            "enable": "liteec.pwm-02-enable"
+          },
+          "note": "serbest PWM kanal 2 (pwmdirection)"
+        },
+        {
+          "name": "pwm-03",
+          "pins": {
+            "output_type": "pwmdirection",
+            "pwm": "j4:0",
+            "direction": "j4:1"
+          },
+          "fpga": {
+            "pwm": "C1",
+            "direction": "D1"
+          },
+          "hal_pins": {
+            "pwm": "liteec.pwm-03-duty",
+            "dir": "liteec.pwm-03-dir",
+            "enable": "liteec.pwm-03-enable"
+          },
+          "note": "serbest PWM kanal 3 (pwmdirection)"
+        },
+        {
+          "name": "pwm-04",
+          "pins": {
+            "output_type": "pwmdirection",
+            "pwm": "j5:0",
+            "direction": "j5:1"
+          },
+          "fpga": {
+            "pwm": "G2",
+            "direction": "G1"
+          },
+          "hal_pins": {
+            "pwm": "liteec.pwm-04-duty",
+            "dir": "liteec.pwm-04-dir",
+            "enable": "liteec.pwm-04-enable"
+          },
+          "note": "serbest PWM kanal 4 (pwmdirection)"
+        }
+      ]
+    },
+    {
+      "module_type": "stepgen",
+      "instances": [
+        {
+          "name": "axis-00",
+          "axis": "X",
+          "pins": {
+            "step": "j6:1",
+            "dir": "j6:2"
+          },
+          "fpga": {
+            "step": "L5",
+            "dir": "P2"
+          }
+        },
+        {
+          "name": "axis-01",
+          "axis": "Y",
+          "pins": {
+            "step": "j6:4",
+            "dir": "j6:6"
+          },
+          "fpga": {
+            "step": "R2",
+            "dir": "R3"
+          }
+        },
+        {
+          "name": "axis-02",
+          "axis": "Z",
+          "pins": {
+            "step": "j7:1",
+            "dir": "j7:2"
+          },
+          "fpga": {
+            "step": "R4",
+            "dir": "M5"
+          }
+        },
+        {
+          "name": "axis-03",
+          "axis": "A",
+          "pins": {
+            "step": "j7:5",
+            "dir": "j7:6"
+          },
+          "fpga": {
+            "step": "N6",
+            "dir": "N7"
+          }
+        }
+      ]
+    }
+  ],
+  "stepgen_module": {
+    "module_type": "stepgen",
+    "note": "2026-12-25: 4 eksen step/dir CIKIS pinleri (osilaskop testi). PDI stepgen[i].step_pulse / step_dir -> J6/J7 (OUTPUT buffer). STEPLEN=5000 ns (5 us puls), DIRSETUP/DIRHOLD=10000 ns, STEPSPACE=5000 ns. dir: 1 = + yon, 0 = - yon. Env: STEP_PINS=\"L5,R2,R4,N6\" STEP_DIR_PINS=\"P2,R3,M5,N7\"",
+    "instances": [
+      {
+        "name": "axis-00",
+        "axis": "X",
+        "pins": {
+          "step": "j6:1",
+          "dir": "j6:2"
+        },
+        "fpga": {
+          "step": "L5",
+          "dir": "P2"
+        },
+        "hal_pins": {
+          "velocity-cmd": "liteec.axis-00-velocity-cmd",
+          "position-cmd": "liteec.axis-00-position-cmd",
+          "position-fb": "liteec.axis-00-position-fb",
+          "enable": "liteec.axis-00-enable"
+        }
+      },
+      {
+        "name": "axis-01",
+        "axis": "Y",
+        "pins": {
+          "step": "j6:4",
+          "dir": "j6:6"
+        },
+        "fpga": {
+          "step": "R2",
+          "dir": "R3"
+        },
+        "hal_pins": {
+          "velocity-cmd": "liteec.axis-01-velocity-cmd",
+          "position-cmd": "liteec.axis-01-position-cmd",
+          "position-fb": "liteec.axis-01-position-fb",
+          "enable": "liteec.axis-01-enable"
+        }
+      },
+      {
+        "name": "axis-02",
+        "axis": "Z",
+        "pins": {
+          "step": "j7:1",
+          "dir": "j7:2"
+        },
+        "fpga": {
+          "step": "R4",
+          "dir": "M5"
+        },
+        "hal_pins": {
+          "velocity-cmd": "liteec.axis-02-velocity-cmd",
+          "position-cmd": "liteec.axis-02-position-cmd",
+          "position-fb": "liteec.axis-02-position-fb",
+          "enable": "liteec.axis-02-enable"
+        }
+      },
+      {
+        "name": "axis-03",
+        "axis": "A",
+        "pins": {
+          "step": "j7:5",
+          "dir": "j7:6"
+        },
+        "fpga": {
+          "step": "N6",
+          "dir": "N7"
+        },
+        "hal_pins": {
+          "velocity-cmd": "liteec.axis-03-velocity-cmd",
+          "position-cmd": "liteec.axis-03-position-cmd",
+          "position-fb": "liteec.axis-03-position-fb",
+          "enable": "liteec.axis-03-enable"
+        }
+      }
+    ]
+  }
+}

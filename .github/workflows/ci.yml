@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Lint (syntax + links + JSON)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Python syntax (py_compile)
+        run: |
+          python3 -m py_compile script/*.py script/test_araclari/*.py
+          echo "Python syntax OK"
+
+      - name: Bash syntax (bash -n)
+        run: |
+          for f in script/*.sh script/test_araclari/*.sh; do
+            bash -n "$f" || exit 1
+          done
+          echo "Bash syntax OK"
+
+      - name: JSON validity
+        run: |
+          python3 - <<'PYEOF'
+          import glob, json, sys
+          hata = 0
+          for f in sorted(glob.glob('**/*.json', recursive=True)):
+              if '.git/' in f:
+                  continue
+              try:
+                  json.load(open(f, encoding='utf-8'))
+                  print('  OK   %s' % f)
+              except Exception as e:
+                  print('  HATA %s: %s' % (f, e))
+                  hata += 1
+          sys.exit(1 if hata else 0)
+          PYEOF
+
+      - name: Markdown internal links
+        run: python3 script/check_links.py
+
+      - name: Required files
+        run: |
+          for f in README.md LICENSE CHANGELOG.md .gitignore \
+                   docs/index.md docs/tesekkur.md \
+                   config/pin.json firmware/README.md \
+                   script/install.sh script/build_pin_json.sh \
+                   script/flash_bitstream.sh script/restart_linuxcnc.sh; do
+            if [ ! -f "$f" ]; then
+              echo "EKSIK: $f"
+              exit 1
+            fi
+          done
+          echo "Tum zorunlu dosyalar mevcut"
+
+      - name: Executable bits
+        run: |
+          for f in script/*.sh script/test_araclari/*.sh; do
+            if [ ! -x "$f" ]; then
+              echo "CALISTIRMA IZNI YOK: $f"
+              exit 1
+            fi
+          done
+          echo "Tum .sh dosyalari calistirilabilir"

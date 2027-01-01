@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ethercat-slave.xml - liteethercat ESI (EtherCAT Slave Information)
+
+  2026-12-22 HEDEF TASARIM (soru.txt 2026-12-21):
+    48+48 GPIO + user LED (T6) + reset (R7), 5 PWM, 4 Encoder, 4 StepGen,
+    1 Watchdog.
+    SM2/SM3 boyutu 64 byte (ayrilan alan); KULLANILAN: RxPDO 43 byte
+    (17 entry, 344 bit), TxPDO 42 byte (11 entry, 336 bit).
+    (2026-12-27 DUZELTME: yorumda "16 entry" yaziyordu -> 17; pwm_invert
+     0x2021 2026-12-26'da eklendi. 64 byte = SM boyutu, kullanilan degil.)
+
+  Vendor ID ve Product Code degerleri liteethercat deposundaki ornek
+  kimliklerdir (0xdeadbabe / 0x00000001).
+
+  Lisans: GPL-3.0
+-->
+<EtherCATInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="EtherCATInfo.xsd"
+              Version="1.6">
+  <Vendor>
+    <Id>#xdeadbabe</Id>
+    <Name>liteethercat</Name>
+  </Vendor>
+
+  <Descriptions>
+    <Groups>
+      <Group>
+        <Type>Colorlight 5A-75E EtherCAT Slave</Type>
+      </Group>
+    </Groups>
+
+    <Devices>
+      <Device>
+        <Type ProductCode="#x00000001" RevisionNo="#x00c0ffee">LiteEC 4-Axis Stepgen</Type>
+        <Name>LiteEC 4-Axis Stepgen</Name>
+
+        <Sm>
+          <Sm StartAddress="#x1000" ControlByte="#x26" Enable="1">MBoxOut</Sm>
+          <Sm StartAddress="#x1080" ControlByte="#x22" Enable="1">MBoxIn</Sm>
+          <Sm StartAddress="#x1100" ControlByte="#x64" Enable="1">Outputs</Sm>
+          <Sm StartAddress="#x1180" ControlByte="#x20" Enable="1">Inputs</Sm>
+        </Sm>
+
+        <RxPdo Fixed="1" Mandatory="1">
+          <Index>#x1600</Index>
+          <Name>RxPDO</Name>
+          <Entry><Index>#x2000</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Control Word</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2001</Index><SubIndex>0</SubIndex><BitLen>48</BitLen><Name>GPIO Out</Name><DataType>UDINT</DataType></Entry>
+          <Entry><Index>#x2002</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>PWM Duty 0</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2003</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>PWM Duty 1</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2004</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>PWM Duty 2</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2005</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>PWM Duty 3</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2006</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>PWM Duty 4</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2007</Index><SubIndex>0</SubIndex><BitLen>8</BitLen><Name>PWM Enable</Name><DataType>USINT</DataType></Entry>
+          <Entry><Index>#x2008</Index><SubIndex>0</SubIndex><BitLen>8</BitLen><Name>Step Enable</Name><DataType>USINT</DataType></Entry>
+          <Entry><Index>#x2009</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Dir</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x200A</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Pulse</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2010</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Cmd 0</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x2011</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Cmd 1</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x2012</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Cmd 2</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x2013</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Cmd 3</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x2020</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Enc Ctrl</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x2021</Index><SubIndex>0</SubIndex><BitLen>8</BitLen><Name>PWM Invert</Name><DataType>USINT</DataType></Entry>
+        </RxPdo>
+
+        <TxPdo Fixed="1" Mandatory="1">
+          <Index>#x1a00</Index>
+          <Name>TxPDO</Name>
+          <Entry><Index>#x3000</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Status Word</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x3001</Index><SubIndex>0</SubIndex><BitLen>48</BitLen><Name>GPIO In</Name><DataType>UDINT</DataType></Entry>
+          <Entry><Index>#x3010</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Enc Count 0</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3011</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Enc Count 1</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3012</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Enc Count 2</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3013</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Enc Count 3</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3020</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Pos Fb 0</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3021</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Pos Fb 1</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3022</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Pos Fb 2</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3023</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Step Pos Fb 3</Name><DataType>DINT</DataType></Entry>
+          <Entry><Index>#x3030</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>WD Counter</Name><DataType>UINT</DataType></Entry>
+        </TxPdo>
+      </Device>
+    </Devices>
+  </Descriptions>
+</EtherCATInfo>

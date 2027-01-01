@@ -1,0 +1,46 @@
+# Derleme çıktıları
+build/
+*.bit
+*.svf
+*.o
+*.so
+*.dylib
+
+# İSTİSNA: firmware/ — en son denenen (doğrulanmış) binary'ler
+!firmware/*.bit
+!firmware/*.so
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Loglar
+logs/
+*.log
+
+# Yedekler
+*.bak
+*.bak_*
+*.orig
+
+# Editör
+.vscode/
+.idea/
+*.swp
+*~
+
+# LinuxCNC çalışma dosyaları
+*.var
+*.var.bak
+*.nml
+halshow.preferences
+autosave.halscope
+*.halscope
+position.txt
+
+# Geçici
+/tmp/
+*.tmp
